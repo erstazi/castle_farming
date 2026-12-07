@@ -46,21 +46,28 @@ minetest.register_craft({
 	},
 })
 
+-- Bound straw uses shaped recipes so it can never be confused with
+-- farming's own straw recipes (e.g. a single straw -> wheat).
+
+-- Straw tied with string on both sides: string, straw, string
 minetest.register_craft({
-	output = "castle_farming:bound_straw 6",
-	type = "shapeless",
+	output = "castle_farming:bound_straw",
 	recipe = {
-		"farming:straw", "farming:straw", "farming:straw",
-		"farming:straw", "farming:straw", "farming:straw",
-		"ropes:ropesegment"
+		{"farming:string", "farming:straw", "farming:string"},
 	}
 })
 
-minetest.register_craft({
-	output = "castle_farming:bound_straw",
-	type = "shapeless",
-	recipe = {"farming:straw", "farming:cotton",}
-})
+-- Bulk recipe: two rows of straw bound by a rope segment in the middle
+if minetest.get_modpath("ropes") then
+	minetest.register_craft({
+		output = "castle_farming:bound_straw 6",
+		recipe = {
+			{"farming:straw", "farming:straw",     "farming:straw"},
+			{"",              "ropes:ropesegment", ""},
+			{"farming:straw", "farming:straw",     "farming:straw"},
+		}
+	})
+end
 
 minetest.register_craft({
 	type = "fuel",
